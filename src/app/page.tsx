@@ -1,6 +1,5 @@
 import { Navbar } from '@/components/layout/Navbar'
 import { SmoothScrollWrapper } from '@/components/layout/SmoothScrollWrapper'
-import { CustomCursor } from '@/components/ui/CustomCursor'
 import { ScrollProgress } from '@/components/ui/ScrollProgress'
 import { Hero } from '@/components/sections/Hero'
 import { About } from '@/components/sections/About'
@@ -17,7 +16,6 @@ export default function Home() {
   return (
     <SmoothScrollWrapper>
       {/* Global UI */}
-      <CustomCursor />
       <ScrollProgress />
       <Navbar />
 

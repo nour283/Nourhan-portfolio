@@ -103,7 +103,6 @@ body {
   font-family: var(--font-sans);
   line-height: 1.6;
   overflow-x: hidden;
-  cursor: none; /* hidden for custom cursor */
   transition: background-color 0.4s ease, color 0.4s ease;
 }
 
@@ -407,16 +406,7 @@ body {
   animation: scroll-indicator 1.5s ease-in-out infinite;
 }
 
-/* ============================================================
-   CURSOR — hidden globally, replaced by custom cursor
-   ============================================================ */
-* {
-  cursor: none !important;
-}
-
-/* ============================================================
-   SELECTION
-   ============================================================ */
+/* ── Selection ── */
 ::selection {
   background: rgba(84, 197, 248, 0.25);
   color: var(--text-primary);
