@@ -46,7 +46,10 @@ function useStops(): Stop[] {
   const stops: Stop[] = jobs.map((job, i) => {
     const isLast = i === jobs.length - 1
     const end = job.endDate === 'Present' ? (ar ? 'الآن' : 'Present') : job.endDate
-    const range = job.startDate === job.endDate ? job.startDate : `${job.startDate} – ${end}`
+    // Entries with no dates show their length instead (e.g. "5 Months").
+    const range = !job.startDate
+      ? ar ? job.durationAr : job.duration
+      : job.startDate === job.endDate ? job.startDate : `${job.startDate} – ${end}`
     const points = ar ? job.descriptionAr : job.descriptionEn
     return {
       id: job.id,
@@ -54,7 +57,7 @@ function useStops(): Stop[] {
       label: isLast ? (ar ? 'الوجهة' : 'Destination') : `${ar ? 'محطة' : 'Stop'} ${i + 1}`,
       date: ar && job.durationAr.includes('–') ? job.durationAr : range,
       title: ar ? job.companyAr : job.companyEn,
-      place: ar ? job.titleAr : job.titleEn,
+      place: job.companyEn === job.titleEn ? '' : ar ? job.titleAr : job.titleEn,
       meta: ar ? job.typeAr : job.typeEn,
       points: isLast ? points.slice(0, 3) : points.slice(0, 2),
       tech: job.technologies ?? [],
