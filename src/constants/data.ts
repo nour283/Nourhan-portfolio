@@ -29,12 +29,12 @@ export const PERSONAL = {
   taglineEn: 'Crafting beautiful, high-performance mobile experiences with Flutter.',
   taglineAr: 'أبني تجارب موبايل جميلة وعالية الأداء باستخدام Flutter.',
   bioEn:
-    'Flutter Developer with 1.5 years of experience building mobile and web applications using Clean Architecture. I focus on writing clean, scalable code with efficient state management (Cubit/Bloc, Provider), RESTful API integration, and responsive UI design.',
+    'Flutter Developer with 2 years of experience building mobile and web applications using Clean Architecture. I focus on writing clean, scalable code with efficient state management (Cubit/Bloc, Provider), RESTful API integration, and responsive UI design.',
   bioAr:
-    'مطورة Flutter بخبرة 1.5 سنة في بناء تطبيقات الموبايل والويب باستخدام البنية النظيفة. أركز على كتابة كود نظيف وقابل للتوسع مع إدارة حالة فعّالة (Cubit/Bloc, Provider) وتكامل RESTful API وتصميم واجهات متجاوبة.',
+    'مطورة Flutter بخبرة سنتين في بناء تطبيقات الموبايل والويب باستخدام البنية النظيفة. أركز على كتابة كود نظيف وقابل للتوسع مع إدارة حالة فعّالة (Cubit/Bloc, Provider) وتكامل RESTful API وتصميم واجهات متجاوبة.',
   locationEn: 'Egypt',
   locationAr: 'مصر',
-  experience: '1.5+',
+  experience: '2+',
   projectsCount: '10+',
   phone: '+20 101 351 1826',
   email: 'nourhan.software@gmail.com',
@@ -58,7 +58,7 @@ export const NAV_ITEMS: NavItem[] = [
 
 // ─── Stats ────────────────────────────────────────────────────
 export const STATS: Stat[] = [
-  { value: '1.5', suffix: '+', labelEn: 'Years Experience', labelAr: 'سنوات خبرة' },
+  { value: '2', suffix: '+', labelEn: 'Years Experience', labelAr: 'سنوات خبرة' },
   { value: '10', suffix: '+', labelEn: 'Projects Completed', labelAr: 'مشروع مكتمل' },
   { value: '5', suffix: '+', labelEn: 'Technologies', labelAr: 'تقنيات' },
   { value: '1', suffix: '🏆', labelEn: 'Innovation Award', labelAr: 'جائزة ابتكار' },
@@ -127,8 +127,8 @@ export const EXPERIENCE: ExperienceItem[] = [
     typeAr: 'عن بُعد · مستقلة',
     startDate: '2023',
     endDate: 'Present',
-    duration: '1.5+ Years',
-    durationAr: '+1.5 سنة',
+    duration: '2+ Years',
+    durationAr: '+2 سنة',
     descriptionEn: [
       'Built cross-platform Flutter applications for clients across multiple industries.',
       'Implemented Clean Architecture with Bloc/Cubit state management.',

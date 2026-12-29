@@ -26,7 +26,7 @@ const cairo = Cairo({
 export const metadata: Metadata = {
   title: 'Nourhan Mohamed — Flutter Developer',
   description:
-    'Flutter Developer with 1.5+ years of experience building cross-platform mobile apps. Clean architecture, Firebase, Bloc/Cubit, REST APIs.',
+    'Flutter Developer with 2+ years of experience building cross-platform mobile apps. Clean architecture, Firebase, Bloc/Cubit, REST APIs.',
   keywords: [
     'Flutter Developer',
     'Dart',
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     url: 'https://nourhan-portfolio-sage.vercel.app',
     title: 'Nourhan Mohamed — Flutter Developer',
     description:
-      'Flutter Developer with 1.5+ years of experience building beautiful cross-platform apps.',
+      'Flutter Developer with 2+ years of experience building beautiful cross-platform apps.',
     siteName: 'Nourhan Mohamed Portfolio',
   },
   twitter: {

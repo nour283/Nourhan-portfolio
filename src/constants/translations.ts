@@ -25,7 +25,7 @@ export const translations = {
       destination_text: 'PARK · apps live on Google Play & App Store',
       cta_trip: 'Start the trip',
       description:
-        'Flutter Developer with 1.5 years of experience building mobile and web applications using Clean Architecture. Clean, scalable code with Cubit/Bloc, REST APIs, and responsive UI.',
+        'Flutter Developer with 2 years of experience building mobile and web applications using Clean Architecture. Clean, scalable code with Cubit/Bloc, REST APIs, and responsive UI.',
       cta_projects: 'View Projects',
       cta_contact: 'Get In Touch',
       cta_cv: 'Download CV',
