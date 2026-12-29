@@ -6,6 +6,7 @@ import useEmblaCarousel from 'embla-carousel-react'
 import { X, ExternalLink, ChevronLeft, ChevronRight, Trophy, Layers, Smartphone, Tablet, Store } from 'lucide-react'
 import { FiGithub } from 'react-icons/fi'
 import { SiGoogleplay, SiAppstore } from 'react-icons/si'
+import { Flag } from 'lucide-react'
 import Image from 'next/image'
 import { PROJECTS } from '@/constants/data'
 import type { Project } from '@/types'
@@ -76,7 +77,7 @@ function ShowcasePhone({ project, n, label }: { project: Project; n: number; lab
 }
 
 function FeaturedShowcase({ project, onOpen }: { project: Project; onOpen: () => void }) {
-  const { lang } = useLanguage()
+  const { lang, t } = useLanguage()
   const isRtl = lang === 'ar'
   const title = lang === 'ar' ? project.titleAr : project.titleEn
   const summary = (lang === 'ar' ? project.summaryAr : project.summaryEn) ?? ''
@@ -104,6 +105,13 @@ function FeaturedShowcase({ project, onOpen }: { project: Project; onOpen: () =>
       <div className="relative grid gap-10 items-center p-7 md:p-10 lg:p-12 grid-cols-1 lg:grid-cols-[1.25fr_1fr]">
         {/* Text */}
         <div className={cn(isRtl && 'text-right')}>
+          <div className="flex items-center gap-2 mb-4 text-xs font-bold uppercase tracking-wider" style={{ color: '#ffb3c6' }}>
+            <span className="flex items-center justify-center w-7 h-7 rounded-full text-white" style={{ background: project.color }}>
+              <Flag size={13} />
+            </span>
+            {t.projects.destination_tag}
+          </div>
+
           {badge && (
             <div
               className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold mb-5"
@@ -591,6 +599,8 @@ export function Projects() {
         </motion.div>
 
         {featured && <FeaturedShowcase project={featured} onOpen={() => setActive(featured)} />}
+
+        <h3 className="font-display text-xl font-bold text-[var(--text-primary)] mb-6 mt-14">{t.projects.others}</h3>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {rest.map((project, i) => (

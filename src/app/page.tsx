@@ -1,10 +1,10 @@
 import { Navbar } from '@/components/layout/Navbar'
 import { SmoothScrollWrapper } from '@/components/layout/SmoothScrollWrapper'
 import { ScrollProgress } from '@/components/ui/ScrollProgress'
+import { TripProgress } from '@/components/ui/TripProgress'
 import { Hero } from '@/components/sections/Hero'
 import { About } from '@/components/sections/About'
-import { Education } from '@/components/sections/Education'
-import { Experience } from '@/components/sections/Experience'
+import { Journey } from '@/components/sections/Journey'
 import { Skills } from '@/components/sections/Skills'
 import { Projects } from '@/components/sections/Projects'
 import { Services } from '@/components/sections/Services'
@@ -18,15 +18,15 @@ export default function Home() {
       {/* Global UI */}
       <ScrollProgress />
       <Navbar />
+      <TripProgress />
 
       {/* Main content */}
       <main>
         <Hero />
-        <About />
-        <Education />
-        <Experience />
-        <Skills />
+        <Journey />
         <Projects />
+        <Skills />
+        <About />
         <Services />
         <Testimonials />
         <Contact />

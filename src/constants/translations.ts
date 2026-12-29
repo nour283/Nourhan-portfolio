@@ -18,7 +18,12 @@ export const translations = {
     // Hero
     hero: {
       greeting: "Hi, I'm",
-      role: 'Flutter Developer · Apps live on Google Play & App Store',
+      role: 'Flutter Developer',
+      pickup: 'Pickup',
+      pickup_text: 'Suez Canal University · Computer Science, 2021',
+      destination: 'Destination',
+      destination_text: 'PARK · apps live on Google Play & App Store',
+      cta_trip: 'Start the trip',
       description:
         'Flutter Developer with 1.5 years of experience building mobile and web applications using Clean Architecture. Clean, scalable code with Cubit/Bloc, REST APIs, and responsive UI.',
       cta_projects: 'View Projects',
@@ -58,7 +63,9 @@ export const translations = {
     // Projects
     projects: {
       title: 'Projects',
-      subtitle: 'A showcase of my best work',
+      subtitle: 'Where the route ends, and the stops along the way',
+      destination_tag: 'Destination reached',
+      others: 'Earlier stops',
       view_github: 'View on GitHub',
       live_demo: 'Live Demo',
       more_details: 'More Details',
@@ -128,7 +135,12 @@ export const translations = {
     // Hero
     hero: {
       greeting: 'مرحباً، أنا',
-      role: 'مطورة Flutter · تطبيقات منشورة على Google Play و App Store',
+      role: 'مطورة Flutter',
+      pickup: 'نقطة الانطلاق',
+      pickup_text: 'جامعة قناة السويس · علوم الحاسب، 2021',
+      destination: 'الوجهة',
+      destination_text: 'PARK · تطبيقات منشورة على Google Play و App Store',
+      cta_trip: 'ابدأ الرحلة',
       description:
         'أبني تطبيقات متعددة المنصات جميلة وعالية الأداء باستخدام Flutter وDart. كود نظيف، بنية نظيفة، واجهة مستخدم دقيقة.',
       cta_projects: 'عرض المشاريع',
@@ -168,7 +180,9 @@ export const translations = {
     // Projects
     projects: {
       title: 'المشاريع',
-      subtitle: 'عرض لأفضل أعمالي',
+      subtitle: 'نهاية المسار، والمحطات اللي في الطريق',
+      destination_tag: 'تم الوصول للوجهة',
+      others: 'محطات سابقة',
       view_github: 'عرض على GitHub',
       live_demo: 'العرض المباشر',
       more_details: 'مزيد من التفاصيل',
