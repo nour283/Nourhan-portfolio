@@ -48,11 +48,10 @@ export const PERSONAL = {
 // ─── Navigation ───────────────────────────────────────────────
 export const NAV_ITEMS: NavItem[] = [
   { id: 'home', labelEn: 'Home', labelAr: 'الرئيسية', href: '#home' },
-  { id: 'about', labelEn: 'About', labelAr: 'عني', href: '#about' },
-  { id: 'education', labelEn: 'Education', labelAr: 'التعليم', href: '#education' },
-  { id: 'experience', labelEn: 'Experience', labelAr: 'الخبرة', href: '#experience' },
-  { id: 'skills', labelEn: 'Skills', labelAr: 'المهارات', href: '#skills' },
+  { id: 'journey', labelEn: 'Journey', labelAr: 'الرحلة', href: '#journey' },
   { id: 'projects', labelEn: 'Projects', labelAr: 'المشاريع', href: '#projects' },
+  { id: 'skills', labelEn: 'Skills', labelAr: 'المهارات', href: '#skills' },
+  { id: 'about', labelEn: 'About', labelAr: 'عني', href: '#about' },
   { id: 'services', labelEn: 'Services', labelAr: 'الخدمات', href: '#services' },
   { id: 'contact', labelEn: 'Contact', labelAr: 'تواصل', href: '#contact' },
 ]
