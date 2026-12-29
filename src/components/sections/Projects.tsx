@@ -3,8 +3,9 @@
 import { useState, useCallback, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import useEmblaCarousel from 'embla-carousel-react'
-import { X, ExternalLink, ChevronLeft, ChevronRight, Trophy, Layers, Smartphone, Tablet } from 'lucide-react'
+import { X, ExternalLink, ChevronLeft, ChevronRight, Trophy, Layers, Smartphone, Tablet, Store } from 'lucide-react'
 import { FiGithub } from 'react-icons/fi'
+import { SiGoogleplay, SiAppstore } from 'react-icons/si'
 import Image from 'next/image'
 import { PROJECTS } from '@/constants/data'
 import type { Project } from '@/types'
@@ -12,24 +13,170 @@ import { useLanguage } from '@/context/LanguageContext'
 import { fadeUp, staggerContainer } from '@/animations/variants'
 import { cn } from '@/utils/cn'
 
-// ─── background themes per project ───────────────────────────
-const BG_THEMES: Record<string, { bg: string; overlay: string }> = {
-  ai: {
-    bg: 'linear-gradient(135deg, #0f1f3d 0%, #1a3a6e 50%, #0d2547 100%)',
-    overlay: 'radial-gradient(ellipse at 70% 40%, rgba(84,197,248,0.18) 0%, transparent 65%)',
-  },
-  restaurant: {
-    bg: 'linear-gradient(135deg, #1a0f00 0%, #3d2000 50%, #1a0f00 100%)',
-    overlay: 'radial-gradient(ellipse at 70% 40%, rgba(245,158,11,0.22) 0%, transparent 65%)',
-  },
-  community: {
-    bg: 'linear-gradient(135deg, #1a001a 0%, #3d0033 50%, #200020 100%)',
-    overlay: 'radial-gradient(ellipse at 70% 40%, rgba(236,72,153,0.22) 0%, transparent 65%)',
-  },
-  ecommerce: {
-    bg: 'linear-gradient(135deg, #001a10 0%, #003320 50%, #001a10 100%)',
-    overlay: 'radial-gradient(ellipse at 70% 40%, rgba(16,185,129,0.22) 0%, transparent 65%)',
-  },
+// ─── card background (one theme for every project) ────────────
+const CARD_THEME = {
+  bg: 'linear-gradient(135deg, #0c1626 0%, #13294a 50%, #0c1626 100%)',
+  overlay: 'radial-gradient(ellipse at 70% 40%, rgba(59,130,246,0.18) 0%, transparent 65%)',
+}
+
+// ─── Featured showcase (PARK) ─────────────────────────────────
+function StoreButton({ store, label, href, color }: {
+  store: 'play' | 'appstore'
+  label: string
+  href: string
+  color: string
+}) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="flex items-center gap-2.5 px-4 py-3 rounded-xl text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
+      style={{ background: `${color}26`, border: `1px solid ${color}55` }}
+    >
+      {store === 'play' ? <SiGoogleplay size={16} /> : <SiAppstore size={16} />}
+      {label}
+    </a>
+  )
+}
+
+function ShowcasePhone({ project, n, label }: { project: Project; n: number; label: string }) {
+  const hasShot = project.imageCount >= n
+  return (
+    <div
+      className="relative overflow-hidden flex-shrink-0"
+      style={{
+        width: 150,
+        height: 310,
+        borderRadius: 26,
+        background: 'linear-gradient(160deg, #1e2235 0%, #0a0c14 100%)',
+        border: `1.5px solid ${project.color}55`,
+        boxShadow: '0 24px 60px rgba(0,0,0,0.55)',
+      }}
+    >
+      {hasShot ? (
+        <Image
+          src={`/projects/${project.imageFolder}/${String(n).padStart(2, '0')}.png`}
+          alt={`${project.titleEn} ${label}`}
+          fill
+          className="object-contain"
+          sizes="150px"
+        />
+      ) : (
+        <div
+          className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-center px-3"
+          style={{ background: `linear-gradient(160deg, ${project.color}55 0%, #0a0c14 85%)` }}
+        >
+          <span className="font-display text-2xl font-extrabold tracking-wide text-white">PARK</span>
+          <span className="text-[10px] font-semibold uppercase tracking-widest text-white/65">{label}</span>
+        </div>
+      )}
+    </div>
+  )
+}
+
+function FeaturedShowcase({ project, onOpen }: { project: Project; onOpen: () => void }) {
+  const { lang } = useLanguage()
+  const isRtl = lang === 'ar'
+  const title = lang === 'ar' ? project.titleAr : project.titleEn
+  const summary = (lang === 'ar' ? project.summaryAr : project.summaryEn) ?? ''
+  const highlights = (lang === 'ar' ? project.highlightsAr : project.highlightsEn) ?? []
+  const badge = lang === 'ar' ? project.badgeAr : project.badgeEn
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-60px' }}
+      transition={{ duration: 0.5 }}
+      className="relative overflow-hidden rounded-[28px] mb-10"
+      style={{
+        background: 'linear-gradient(135deg, #1c0810 0%, #35101f 55%, #14070c 100%)',
+        border: `1px solid ${project.color}40`,
+        boxShadow: '0 10px 50px rgba(0,0,0,0.45)',
+      }}
+    >
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{ background: `radial-gradient(ellipse at 85% 30%, ${project.color}30 0%, transparent 60%)` }}
+      />
+
+      <div className="relative grid gap-10 items-center p-7 md:p-10 lg:p-12 grid-cols-1 lg:grid-cols-[1.25fr_1fr]">
+        {/* Text */}
+        <div className={cn(isRtl && 'text-right')}>
+          {badge && (
+            <div
+              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold mb-5"
+              style={{ background: `${project.color}25`, color: '#ffd9e3', border: `1px solid ${project.color}55` }}
+            >
+              <Store size={12} />
+              {badge}
+            </div>
+          )}
+
+          <h3 className="font-display text-3xl md:text-4xl font-bold text-white leading-tight mb-2">{title}</h3>
+          <p className="text-sm text-white/55 mb-5">
+            {lang === 'ar' ? project.categoryAr : project.category}
+            {' · '}
+            {lang === 'ar' ? project.roleAr : project.role}
+          </p>
+
+          <p className="text-base text-white/80 leading-relaxed mb-5 max-w-xl">{summary}</p>
+
+          <ul className="space-y-2 mb-6">
+            {highlights.map(item => (
+              <li key={item} className={cn('flex items-start gap-2.5 text-sm text-white/70', isRtl && 'flex-row-reverse')}>
+                <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: project.color }} />
+                {item}
+              </li>
+            ))}
+          </ul>
+
+          <div className={cn('flex flex-wrap gap-2 mb-7', isRtl && 'justify-end')}>
+            {project.technologies.map(tech => (
+              <span
+                key={tech}
+                className="text-[11px] font-semibold px-2.5 py-1 rounded-md"
+                style={{ background: 'rgba(255,255,255,0.07)', color: 'rgba(255,255,255,0.8)', border: '1px solid rgba(255,255,255,0.12)' }}
+              >
+                {tech}
+              </span>
+            ))}
+          </div>
+
+          <div className={cn('flex flex-wrap gap-3', isRtl && 'justify-end')}>
+            {project.stores?.map(store => (
+              <StoreButton
+                key={store.href}
+                store={store.store}
+                href={store.href}
+                color={project.color}
+                label={lang === 'ar' ? store.labelAr : store.labelEn}
+              />
+            ))}
+          </div>
+
+          {project.imageCount > 0 && (
+            <button
+              onClick={onOpen}
+              className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-white/80 hover:text-white transition-colors"
+            >
+              {lang === 'ar' ? 'عرض الشاشات' : 'View screens'}
+              <ChevronRight size={15} />
+            </button>
+          )}
+        </div>
+
+        {/* Phones */}
+        <div className="flex items-center justify-center gap-5">
+          <ShowcasePhone project={project} n={1} label={lang === 'ar' ? 'الراكب' : 'Rider'} />
+          <div className="hidden sm:block mt-10">
+            <ShowcasePhone project={project} n={2} label={lang === 'ar' ? 'الكابتن' : 'Captain'} />
+          </div>
+        </div>
+      </div>
+    </motion.div>
+  )
 }
 
 // ─── Project Card ─────────────────────────────────────────────
@@ -40,10 +187,11 @@ function ProjectCard({ project, index, onOpen }: {
 }) {
   const { lang } = useLanguage()
   const isPhone = project.mockupType !== 'tablet'
-  const theme = BG_THEMES[project.id] ?? BG_THEMES.ai
+  const theme = CARD_THEME
   const title = lang === 'ar' ? project.titleAr : project.titleEn
   const desc = lang === 'ar' ? project.descriptionAr : project.descriptionEn
-  const category = lang === 'ar' ? project.categoryAr : project.category
+  const badge = lang === 'ar' ? project.badgeAr : project.badgeEn
+  const hasShots = project.imageCount > 0
 
   return (
     <motion.div
@@ -97,11 +245,18 @@ function ProjectCard({ project, index, onOpen }: {
           </div>
         )}
 
+        {/* Status badge (e.g. live on stores) */}
+        {badge && !project.achievement && (
+          <div className="absolute top-4 left-4 z-20 flex items-center gap-1.5 px-2.5 py-1.5 rounded-full"
+            style={{ background: `${project.color}25`, backdropFilter: 'blur(12px)', border: `1px solid ${project.color}40` }}>
+            <Store size={10} style={{ color: project.color }} />
+            <span className="text-[10px] font-bold" style={{ color: project.color }}>{badge}</span>
+          </div>
+        )}
+
         {/* Phone / Tablet mockup — centered, slightly rotated */}
         <motion.div
           className="absolute inset-0 flex items-center justify-center"
-          animate={{ y: [0, -6, 0] }}
-          transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: index * 0.4 }}
         >
           {/* Main device */}
           <motion.div
@@ -118,20 +273,32 @@ function ProjectCard({ project, index, onOpen }: {
             }}
             whileHover={{ rotate: -3, scale: 1.04, transition: { duration: 0.4 } }}
           >
-            <Image
-              src={`/projects/${project.imageFolder}/01.png`}
-              alt={title}
-              fill
-              className="object-contain"
-              sizes={isPhone ? '110px' : '200px'}
-            />
+            {hasShots ? (
+              <Image
+                src={`/projects/${project.imageFolder}/01.png`}
+                alt={title}
+                fill
+                className="object-contain"
+                sizes={isPhone ? '110px' : '200px'}
+              />
+            ) : (
+              <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 px-2 text-center"
+                style={{ background: `linear-gradient(160deg, ${project.color}55 0%, #0a0c14 85%)` }}>
+                <span className="font-display text-xl font-extrabold tracking-wide text-white">
+                  {project.titleEn.split(':')[0]}
+                </span>
+                <span className="text-[8px] font-semibold uppercase tracking-widest text-white/60">
+                  {project.category}
+                </span>
+              </div>
+            )}
             {/* screen glare */}
             <div className="absolute inset-0 pointer-events-none"
               style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.06) 0%, transparent 50%)' }} />
           </motion.div>
 
           {/* Second device (behind, slightly offset) — phones only */}
-          {isPhone && (
+          {isPhone && hasShots && (
             <motion.div
               className="absolute"
               style={{
@@ -318,10 +485,13 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
         animate={{ scale: 1, opacity: 1, y: 0 }}
         exit={{ scale: 0.88, opacity: 0, y: 50 }}
         transition={{ type: 'spring', stiffness: 280, damping: 28 }}
-        className="relative z-10 w-full max-w-5xl grid gap-8 items-start grid-cols-1 md:grid-cols-[auto_1fr]"
+        className={cn(
+          'relative z-10 w-full grid gap-8 items-start grid-cols-1',
+          project.imageCount > 0 ? 'max-w-5xl md:grid-cols-[auto_1fr]' : 'max-w-2xl'
+        )}
         onClick={e => e.stopPropagation()}
       >
-        <ModalCarousel project={project} />
+        {project.imageCount > 0 && <ModalCarousel project={project} />}
 
         {/* Info panel */}
         <div className="rounded-3xl p-7 relative overflow-hidden" style={{
@@ -344,8 +514,12 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
               <span>{lang === 'ar' ? project.categoryAr : project.category}</span>
               <span>·</span>
               <span>{lang === 'ar' ? project.roleAr : project.role}</span>
-              <span>·</span>
-              <span className="flex items-center gap-1"><Layers size={12}/>{project.imageCount} {lang==='ar'?'شاشة':'screens'}</span>
+              {project.imageCount > 0 && (
+                <>
+                  <span>·</span>
+                  <span className="flex items-center gap-1"><Layers size={12}/>{project.imageCount} {lang==='ar'?'شاشة':'screens'}</span>
+                </>
+              )}
             </div>
             <p className="text-white/70 text-sm leading-relaxed mb-6">
               {lang === 'ar' ? project.descriptionAr : project.descriptionEn}
@@ -362,6 +536,10 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
               </div>
             </div>
             <div className={cn('flex flex-wrap gap-3', isRtl && 'justify-end')}>
+              {project.stores?.map(store => (
+                <StoreButton key={store.href} store={store.store} href={store.href} color={project.color}
+                  label={lang === 'ar' ? store.labelAr : store.labelEn} />
+              ))}
               {project.github && (
                 <motion.a href={project.github} target="_blank" rel="noopener noreferrer"
                   whileHover={{ scale: 1.04, y: -1 }} whileTap={{ scale: 0.96 }}
@@ -392,8 +570,10 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
 
 // ─── Section ──────────────────────────────────────────────────
 export function Projects() {
-  const { lang, t } = useLanguage()
+  const { t } = useLanguage()
   const [active, setActive] = useState<Project | null>(null)
+  const featured = PROJECTS.find(p => p.summaryEn)
+  const rest = PROJECTS.filter(p => p !== featured)
 
   return (
     <section id="projects" className="section">
@@ -410,9 +590,10 @@ export function Projects() {
           </motion.p>
         </motion.div>
 
-        {/* 3-column grid — matches the reference exactly */}
+        {featured && <FeaturedShowcase project={featured} onOpen={() => setActive(featured)} />}
+
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {PROJECTS.map((project, i) => (
+          {rest.map((project, i) => (
             <ProjectCard key={project.id} project={project} index={i} onOpen={() => setActive(project)} />
           ))}
         </div>

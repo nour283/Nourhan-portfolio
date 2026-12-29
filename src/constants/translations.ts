@@ -18,7 +18,7 @@ export const translations = {
     // Hero
     hero: {
       greeting: "Hi, I'm",
-      role: 'Flutter Developer',
+      role: 'Flutter Developer · Apps live on Google Play & App Store',
       description:
         'Flutter Developer with 1.5 years of experience building mobile and web applications using Clean Architecture. Clean, scalable code with Cubit/Bloc, REST APIs, and responsive UI.',
       cta_projects: 'View Projects',
@@ -128,7 +128,7 @@ export const translations = {
     // Hero
     hero: {
       greeting: 'مرحباً، أنا',
-      role: 'مطورة Flutter',
+      role: 'مطورة Flutter · تطبيقات منشورة على Google Play و App Store',
       description:
         'أبني تطبيقات متعددة المنصات جميلة وعالية الأداء باستخدام Flutter وDart. كود نظيف، بنية نظيفة، واجهة مستخدم دقيقة.',
       cta_projects: 'عرض المشاريع',

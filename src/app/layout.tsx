@@ -39,11 +39,11 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: 'Nourhan Mohamed Ramadan' }],
   creator: 'Nourhan Mohamed Ramadan',
-  metadataBase: new URL('https://portfolio-nourhan.web.app'),
+  metadataBase: new URL('https://nourhan-portfolio-sage.vercel.app'),
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://portfolio-nourhan.web.app',
+    url: 'https://nourhan-portfolio-sage.vercel.app',
     title: 'Nourhan Mohamed — Flutter Developer',
     description:
       'Flutter Developer with 1.5+ years of experience building beautiful cross-platform apps.',

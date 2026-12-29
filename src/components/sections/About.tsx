@@ -72,16 +72,17 @@ export function About() {
               <div className="absolute inset-0 rounded-3xl blur-3xl bg-gradient-to-br from-[var(--flutter-blue)]/20 to-[var(--accent-purple)]/15 scale-110" />
 
               <div className="relative card-glass rounded-3xl overflow-hidden max-w-xs mx-auto">
-                {/* Full photo — no crop */}
+                {/* Square photo cropped to the frame, centred on the subject */}
                 <div className="relative w-full" style={{ aspectRatio: '3/4' }}>
                   {/* Glow */}
                   <div className="absolute inset-0 pointer-events-none z-10"
                     style={{ background: 'linear-gradient(to bottom, transparent 55%, var(--bg-secondary) 100%)' }} />
                   <Image
-                    src="/me.png"
+                    src="/me-linkedin.png"
                     alt="Nourhan Mohamed"
                     fill
-                    className="object-contain object-top"
+                    className="object-cover"
+                    style={{ objectPosition: '68% 20%' }}
                     sizes="320px"
                     priority
                   />

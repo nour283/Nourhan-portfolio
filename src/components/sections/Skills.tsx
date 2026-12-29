@@ -5,7 +5,9 @@ import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
 import {
   SiFlutter, SiDart, SiFirebase, SiGit, SiGithub, SiFigma, SiPostman,
 } from 'react-icons/si'
-import { Smartphone, Layers, Zap } from 'lucide-react'
+import {
+  Smartphone, Layers, Zap, Radio, MapPin, Bell, CreditCard, Database, FlaskConical,
+} from 'lucide-react'
 import { SKILLS } from '@/constants/data'
 import { useLanguage } from '@/context/LanguageContext'
 import { fadeUp, staggerContainer } from '@/animations/variants'
@@ -23,6 +25,12 @@ const iconComponents: Record<string, React.ReactNode> = {
   TbApi: <Zap />,
   TbStack2: <Layers />,
   TbDevicesMobile: <Smartphone />,
+  Radio: <Radio />,
+  MapPin: <MapPin />,
+  Bell: <Bell />,
+  CreditCard: <CreditCard />,
+  Database: <Database />,
+  FlaskConical: <FlaskConical />,
 }
 
 interface SkillCardProps {

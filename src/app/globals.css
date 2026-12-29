@@ -12,8 +12,9 @@
   /* Shared accent palette */
   --flutter-blue: #0553b1;
   --flutter-blue-light: #1565C0;
-  --accent-purple: #7C3AED;
-  --accent-cyan: #0891B2;
+  /* One accent family: these two are shades of the main blue */
+  --accent-purple: #1565C0;
+  --accent-cyan: #0553b1;
 
   /* Surface tokens */
   --bg: var(--light-100);
@@ -45,8 +46,8 @@
 
   --flutter-blue: #54C5F8;
   --flutter-blue-light: #4FC3F7;
-  --accent-purple: #A78BFA;
-  --accent-cyan: #22D3EE;
+  --accent-purple: #3B82F6;
+  --accent-cyan: #54C5F8;
 
   --bg: var(--dark-900);
   --bg-secondary: var(--dark-800);

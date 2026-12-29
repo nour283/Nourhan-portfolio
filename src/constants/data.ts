@@ -13,6 +13,11 @@ import type {
   Stat,
 } from '@/types'
 
+// ─── Colours ──────────────────────────────────────────────────
+// One accent for the whole site; PARK keeps its own brand colour.
+const ACCENT = '#3B82F6'
+const PARK_COLOR = '#E0527A'
+
 // ─── Personal Info ───────────────────────────────────────────
 export const PERSONAL = {
   nameEn: 'Nourhan Mohamed',
@@ -78,12 +83,41 @@ export const EDUCATION: EducationItem[] = [
       'Studied computer science fundamentals, software engineering, data structures, algorithms, and databases. Graduated with Very Good distinction.',
     descriptionAr:
       'درست أساسيات علوم الحاسب وهندسة البرمجيات وهياكل البيانات والخوارزميات وقواعد البيانات. تخرجت بتقدير جيد جداً.',
-    color: '#3B82F6',
+    color: ACCENT,
   },
 ]
 
 // ─── Experience ───────────────────────────────────────────────
 export const EXPERIENCE: ExperienceItem[] = [
+  {
+    id: 'park',
+    titleEn: 'Flutter Developer',
+    titleAr: 'مطورة Flutter',
+    companyEn: 'PARK',
+    companyAr: 'PARK',
+    typeEn: 'On-site · Full-time',
+    typeAr: 'حضوري · دوام كامل',
+    startDate: 'Aug 2026',
+    endDate: 'Present',
+    duration: 'Aug 2026 – Present',
+    durationAr: 'أغسطس 2026 – الآن',
+    descriptionEn: [
+      'Flutter developer on the mobile team behind PARK, a ride-hailing service with a rider app and a captain app. Both are live on Google Play, and the rider app is on the App Store.',
+      'Rider app: built the send-items delivery flow, mid-trip destination change, stop management, rating with tips, and the account settings and privacy screens.',
+      'Captain app: built much of the registration flow, including document upload, review outcomes, and on-device checks that an ID photo is really an ID.',
+      'Added automatic trip audio recording to the safety center, and moved the notifications inbox to a package shared by both apps.',
+      'Both apps support Arabic and English, light and dark themes, and real-time trip updates over Socket.IO.',
+    ],
+    descriptionAr: [
+      'مطورة Flutter ضمن فريق الموبايل لتطبيق PARK، خدمة توصيل لها تطبيق للراكب وتطبيق للكابتن. التطبيقان متاحان على Google Play، وتطبيق الراكب متاح على App Store.',
+      'تطبيق الراكب: بنيت خدمة إرسال الأغراض، وتغيير الوجهة أثناء الرحلة، وإدارة نقاط التوقف، والتقييم مع الإكرامية، وشاشات إعدادات الحساب والخصوصية.',
+      'تطبيق الكابتن: بنيت جزءاً كبيراً من خطوات التسجيل، منها رفع المستندات ونتائج المراجعة والتحقق على الجهاز من أن صورة البطاقة بطاقة فعلاً.',
+      'أضفت التسجيل الصوتي التلقائي للرحلة في مركز الأمان، ونقلت صندوق الإشعارات إلى حزمة مشتركة بين التطبيقين.',
+      'التطبيقان يدعمان العربية والإنجليزية، والوضعين الفاتح والداكن، وتحديثات الرحلة اللحظية عبر Socket.IO.',
+    ],
+    technologies: ['Flutter', 'Dart', 'Bloc/Cubit', 'Clean Architecture', 'Socket.IO', 'Google Maps', 'Firebase Messaging', 'Dio'],
+    color: PARK_COLOR,
+  },
   {
     id: 'freelance',
     titleEn: 'Flutter Developer',
@@ -111,7 +145,7 @@ export const EXPERIENCE: ExperienceItem[] = [
       'العمل مع REST APIs والتكاملات مع أطراف ثالثة.',
     ],
     technologies: ['Flutter', 'Dart', 'Firebase', 'Bloc', 'REST APIs'],
-    color: '#3B82F6',
+    color: ACCENT,
   },
   {
     id: 'intern',
@@ -136,7 +170,7 @@ export const EXPERIENCE: ExperienceItem[] = [
       'ساهمت في مكتبة مكونات UI وتطوير الميزات.',
     ],
     technologies: ['Flutter', 'Dart', 'Git'],
-    color: '#8B5CF6',
+    color: ACCENT,
   },
   {
     id: 'hr',
@@ -160,28 +194,90 @@ export const EXPERIENCE: ExperienceItem[] = [
       'تنسيق برامج الإعداد والتدريب.',
       'تطوير مهارات التواصل والتنظيم.',
     ],
-    color: '#06B6D4',
+    color: ACCENT,
   },
 ]
 
 // ─── Skills ───────────────────────────────────────────────────
 export const SKILLS: Skill[] = [
-  { name: 'Flutter', icon: 'SiFlutter', color: '#54C5F8', category: 'Mobile' },
-  { name: 'Dart', icon: 'SiDart', color: '#00B4AB', category: 'Language' },
-  { name: 'Bloc', icon: 'SiFlutter', color: '#3B82F6', category: 'State Mgmt' },
-  { name: 'Firebase', icon: 'SiFirebase', color: '#FFCA28', category: 'Backend' },
-  { name: 'REST APIs', icon: 'TbApi', color: '#10B981', category: 'Integration' },
-  { name: 'Git', icon: 'SiGit', color: '#F05032', category: 'DevOps' },
-  { name: 'GitHub', icon: 'SiGithub', color: '#ffffff', category: 'DevOps' },
-  { name: 'Figma', icon: 'SiFigma', color: '#F24E1E', category: 'Design' },
-  { name: 'Postman', icon: 'SiPostman', color: '#FF6C37', category: 'Tools' },
-  { name: 'Clean Arch', icon: 'TbStack2', color: '#8B5CF6', category: 'Architecture' },
-  { name: 'Responsive UI', icon: 'TbDevicesMobile', color: '#06B6D4', category: 'Design' },
-  { name: 'Cubit', icon: 'SiFlutter', color: '#A78BFA', category: 'State Mgmt' },
+  { name: 'Flutter', icon: 'SiFlutter', color: ACCENT, category: 'Mobile' },
+  { name: 'Dart', icon: 'SiDart', color: ACCENT, category: 'Language' },
+  { name: 'Bloc', icon: 'SiFlutter', color: ACCENT, category: 'State Mgmt' },
+  { name: 'Firebase', icon: 'SiFirebase', color: ACCENT, category: 'Backend' },
+  { name: 'REST APIs', icon: 'TbApi', color: ACCENT, category: 'Integration' },
+  { name: 'Git', icon: 'SiGit', color: ACCENT, category: 'DevOps' },
+  { name: 'GitHub', icon: 'SiGithub', color: ACCENT, category: 'DevOps' },
+  { name: 'Figma', icon: 'SiFigma', color: ACCENT, category: 'Design' },
+  { name: 'Postman', icon: 'SiPostman', color: ACCENT, category: 'Tools' },
+  { name: 'Clean Arch', icon: 'TbStack2', color: ACCENT, category: 'Architecture' },
+  { name: 'Responsive UI', icon: 'TbDevicesMobile', color: ACCENT, category: 'Design' },
+  { name: 'Cubit', icon: 'SiFlutter', color: ACCENT, category: 'State Mgmt' },
+  { name: 'Provider', icon: 'SiFlutter', color: ACCENT, category: 'State Mgmt' },
+  { name: 'Socket.IO', icon: 'Radio', color: ACCENT, category: 'Real-time' },
+  { name: 'Google Maps', icon: 'MapPin', color: ACCENT, category: 'Integration' },
+  { name: 'Push (FCM)', icon: 'Bell', color: ACCENT, category: 'Integration' },
+  { name: 'Stripe', icon: 'CreditCard', color: ACCENT, category: 'Payments' },
+  { name: 'Hive', icon: 'Database', color: ACCENT, category: 'Storage' },
+  { name: 'Unit Testing', icon: 'FlaskConical', color: ACCENT, category: 'Quality' },
 ]
 
 // ─── Projects ─────────────────────────────────────────────────
 export const PROJECTS: Project[] = [
+  {
+    id: 'park',
+    slug: 'park-ride-hailing',
+    titleEn: 'PARK: Ride-Hailing Apps',
+    titleAr: 'PARK: تطبيقات التوصيل',
+    descriptionEn:
+      'Rider and captain apps for the PARK ride-hailing service, built with Flutter by a small mobile team. The rider app covers ride booking, scheduled and intercity rides, airport trips, item delivery, family groups, a wallet, offers, trip chat, and a safety center. The captain app covers registration with document checks, trip handling with turn-by-turn navigation, reservations, and support. The source code is private.',
+    descriptionAr:
+      'تطبيقا الراكب والكابتن لخدمة التوصيل PARK، مبنيان بـ Flutter ضمن فريق موبايل صغير. تطبيق الراكب يشمل حجز الرحلات، والرحلات المجدولة وبين المدن، ورحلات المطار، وإرسال الأغراض، والمجموعات العائلية، والمحفظة، والعروض، ومحادثة الرحلة، ومركز الأمان. تطبيق الكابتن يشمل التسجيل مع فحص المستندات، وإدارة الرحلات مع الملاحة، والحجوزات، والدعم. الكود المصدري خاص.',
+    category: 'Ride-Hailing',
+    categoryAr: 'خدمات التوصيل',
+    role: 'Flutter Developer',
+    roleAr: 'مطورة Flutter',
+    summaryEn:
+      'A ride-hailing service with two Flutter apps, one for riders and one for captains. I work on both as a Flutter developer on the mobile team.',
+    summaryAr:
+      'خدمة توصيل بتطبيقين مبنيين بـ Flutter، واحد للراكب وواحد للكابتن. أعمل على الاثنين كمطورة Flutter ضمن فريق الموبايل.',
+    highlightsEn: [
+      'Rider app: send-items delivery, mid-trip destination change, rating with tips',
+      'Captain app: registration flow with on-device ID photo checks',
+      'Real-time trips over Socket.IO, Arabic and English, light and dark themes',
+    ],
+    highlightsAr: [
+      'تطبيق الراكب: إرسال الأغراض، تغيير الوجهة أثناء الرحلة، التقييم مع الإكرامية',
+      'تطبيق الكابتن: خطوات التسجيل مع التحقق من صورة البطاقة على الجهاز',
+      'رحلات لحظية عبر Socket.IO، عربي وإنجليزي، وضع فاتح وداكن',
+    ],
+    badgeEn: 'Live on stores',
+    badgeAr: 'متاح على المتاجر',
+    technologies: ['Flutter', 'Bloc/Cubit', 'Clean Architecture', 'Socket.IO', 'Google Maps', 'Firebase Messaging', 'Dio'],
+    stores: [
+      {
+        store: 'play',
+        labelEn: 'Rider on Google Play',
+        labelAr: 'الراكب على Google Play',
+        href: 'https://play.google.com/store/apps/details?id=com.park.user',
+      },
+      {
+        store: 'appstore',
+        labelEn: 'Rider on the App Store',
+        labelAr: 'الراكب على App Store',
+        href: 'https://apps.apple.com/eg/app/park-rider/id6835107174',
+      },
+      {
+        store: 'play',
+        labelEn: 'Captain on Google Play',
+        labelAr: 'الكابتن على Google Play',
+        href: 'https://play.google.com/store/apps/details?id=com.park.captain',
+      },
+    ],
+    imageFolder: 'park',
+    imageCount: 0, // add public/projects/park/01.png … and set the count to show screenshots
+    mockupType: 'phone',
+    color: PARK_COLOR,
+  },
   {
     id: 'ai',
     slug: 'ai-educational-platform',
@@ -202,7 +298,7 @@ export const PROJECTS: Project[] = [
     imageFolder: 'ai',
     imageCount: 18,
     mockupType: 'phone',
-    color: '#3B82F6',
+    color: ACCENT,
   },
   {
     id: 'restaurant',
@@ -222,7 +318,7 @@ export const PROJECTS: Project[] = [
     imageFolder: 'restaurant',
     imageCount: 8,
     mockupType: 'tablet',
-    color: '#F59E0B',
+    color: ACCENT,
   },
   {
     id: 'community',
@@ -242,7 +338,7 @@ export const PROJECTS: Project[] = [
     imageFolder: 'community',
     imageCount: 9,
     mockupType: 'phone',
-    color: '#EC4899',
+    color: ACCENT,
   },
   {
     id: 'ecommerce',
@@ -262,7 +358,7 @@ export const PROJECTS: Project[] = [
     imageFolder: 'ecommerce',
     imageCount: 17,
     mockupType: 'phone',
-    color: '#10B981',
+    color: ACCENT,
   },
 ]
 
@@ -275,7 +371,7 @@ export const SERVICES: Service[] = [
     descriptionEn: 'Cross-platform iOS & Android apps with native performance, clean architecture, and pixel-perfect UI.',
     descriptionAr: 'تطبيقات iOS وAndroid متعددة المنصات بأداء أصلي وبنية نظيفة وواجهة مستخدم دقيقة.',
     icon: 'smartphone',
-    color: '#3B82F6',
+    color: ACCENT,
     features: ['iOS & Android', 'Clean Architecture', 'Bloc/Cubit', 'Custom Animations'],
     featuresAr: ['iOS و Android', 'بنية نظيفة', 'Bloc/Cubit', 'رسوم متحركة مخصصة'],
   },
@@ -286,7 +382,7 @@ export const SERVICES: Service[] = [
     descriptionEn: 'Responsive Flutter web apps that run beautifully across all browsers and devices with PWA support.',
     descriptionAr: 'تطبيقات Flutter للويب متجاوبة تعمل بشكل رائع على جميع المتصفحات والأجهزة مع دعم PWA.',
     icon: 'globe',
-    color: '#8B5CF6',
+    color: ACCENT,
     features: ['Responsive Design', 'PWA Support', 'Fast Loading', 'Cross-browser'],
     featuresAr: ['تصميم متجاوب', 'دعم PWA', 'تحميل سريع', 'جميع المتصفحات'],
   },
@@ -297,7 +393,7 @@ export const SERVICES: Service[] = [
     descriptionEn: 'End-to-end project management from planning and design to delivery, ensuring quality and deadlines.',
     descriptionAr: 'إدارة المشاريع من التخطيط والتصميم حتى التسليم، مع ضمان الجودة والمواعيد النهائية.',
     icon: 'layers',
-    color: '#F59E0B',
+    color: ACCENT,
     features: ['Agile Workflow', 'Timeline Planning', 'Quality Assurance', 'On-time Delivery'],
     featuresAr: ['منهجية Agile', 'تخطيط الجدول الزمني', 'ضمان الجودة', 'التسليم في الوقت المحدد'],
   },
