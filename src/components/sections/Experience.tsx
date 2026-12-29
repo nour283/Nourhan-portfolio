@@ -10,7 +10,7 @@ import { cn } from '@/utils/cn'
 
 export function Experience() {
   const { lang, t } = useLanguage()
-  const [expanded, setExpanded] = useState<string | null>('freelance')
+  const [expanded, setExpanded] = useState<string | null>('park')
   const isRtl = lang === 'ar'
 
   return (

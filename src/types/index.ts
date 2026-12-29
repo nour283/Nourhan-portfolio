@@ -36,8 +36,18 @@ export interface Project {
   technologies: string[]
   github?: string
   demo?: string
+  // Store listings for published apps
+  stores?: { store: 'play' | 'appstore'; labelEn: string; labelAr: string; href: string }[]
+  // Short text and bullet points for the featured showcase
+  summaryEn?: string
+  summaryAr?: string
+  highlightsEn?: string[]
+  highlightsAr?: string[]
+  // Short badge shown on the card, e.g. "Live on stores"
+  badgeEn?: string
+  badgeAr?: string
   imageFolder: string
-  imageCount: number
+  imageCount: number // 0 = no screenshots yet
   mockupType: 'phone' | 'tablet'
   color: string // accent gradient color
 }

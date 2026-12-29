@@ -39,3 +39,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# working notes for GitHub / LinkedIn profile texts (not part of the site)
+/banner.gif
+/bio.md
+/linkedin.md
+/profile-README.md
+/repos.md
+/readmes/
+/nour283/
